@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#f8d7da,#fde2e4,#faedcd);
+  text-align:center;
+  overflow:hidden;
+}
+
+.pantalla{
+  display:none;
+  padding:30px;
+}
+
+.activa{
+  display:block;
+}
+
+h1{
+  color:#9d0208;
+}
+
+button{
+  background:#ff758f;
+  color:white;
+  border:none;
+  padding:14px 22px;
+  margin:8px;
+  border-radius:20px;
+  font-size:17px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#e5383b;
+}
+
+.emoji{
+  font-size:90px;
+  margin:20px 0;
+}
+
+/* Mariposa */
+.mariposa{
+  position:fixed;
+  font-size:50px;
+  cursor:pointer;
+  animation:volar 6s infinite alternate;
+}
+
+@keyframes volar{
+  from{top:15%; left:10%;}
+  to{top:70%; left:80%;}
+}
+
+/* Palomas */
+.paloma{
+  position:absolute;
+  font-size:50px;
+  cursor:pointer;
+}
+
+/* Corazones flotando */
+.corazon{
+  position:fixed;
+  font-size:24px;
+  animation:caer linear infinite;
+}
+
+@keyframes caer{
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sonido romántico -->
+<audio id="romanticSound" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_2a6c7b0b0c.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Pantallas -->
+
+<div class="pantalla activa" id="p1">
+  <h1>¿Estás libre este fin de semana? 😏</h1>
+  <div class="emoji">🙂‍↕️</div>
+  <button onclick="mal();playSound()">No</button>
+  <button onclick="mal();playSound()">No sé</button>
+  <button onclick="ir('p1','p2');playSound()">Sí, pero solo para uno</button>
+</div>
+
+<div class="pantalla" id="p2">
+  <h1>-_- ¿Quién es “UNO”?</h1>
+  <div class="emoji">😏</div>
+  <button onclick="mal()">Elías</button>
+  <button onclick="mal()">Mi bebé</button>
+  <button onclick="ir('p2','p3')">Mi todo</button>
+</div>
+
+<div class="pantalla" id="p3">
+  <h1>QUIÉN ES MI TODO</h1>
+  <div class="emoji">😼</div>
+  <button onclick="ir('p3','p4')">Tú</button>
+  <button onclick="ir('p3','p4')">Tú</button>
+  <button onclick="ir('p3','p4')">Tú</button>
+</div>
+
+<div class="pantalla" id="p4">
+  <h1>Ah ha… más te vale 😼</h1>
+  <div class="mariposa" onclick="ir('p4','p5')">🦋</div>
+  <p>(Toca la mariposa)</p>
+</div>
+
+<div class="pantalla" id="p5">
+  <h1>Bueno mi reina…</h1>
+  <div class="emoji">🥹</div>
+  <p>Es momento de hacer nuestro primer viaje</p>
+  <button onclick="ir('p5','p6')">Continuar 😏</button>
+</div>
+
+<div class="pantalla" id="p6">
+  <h1>Espanta las palomas 🕊️</h1>
+  <div class="paloma" style="top:40%;left:20%" onclick="espantar(this)">🕊️</div>
+  <div class="paloma" style="top:55%;left:50%" onclick="espantar(this)">🕊️</div>
+  <div class="paloma" style="top:30%;left:70%" onclick="espantar(this)">🕊️</div>
+</div>
+
+<div class="pantalla" id="p7">
+  <h1>Me dijiste que te gustaba mucho el frío</h1>
+  <div class="emoji">🥲</div>
+  <button onclick="ir('p7','p8')">Sí</button>
+  <button onclick="mal()">No</button>
+</div>
+
+<div class="pantalla" id="p8">
+  <h1>Tenemos una cita para pasar San Valentín juntos</h1>
+  <div class="emoji">💖</div>
+  <p>(Mantén presionado el corazón)</p>
+  <button onclick="ir('p8','p9')">❤️‍🔥</button>
+</div>
+
+<div class="pantalla" id="p9">
+  <h1>ALISTA LAS MALETAS</h1>
+  <div class="emoji">💗</div>
+  <h1>🌄 BAÑOS DE AGUA SANTA 🌄</h1>
+</div>
+
+<script>
+/* Sonido */
+let soundStarted=false;
+function playSound(){
+  if(!soundStarted){
+    const s=document.getElementById("romanticSound");
+    s.volume=0.4;
+    s.play();
+    soundStarted=true;
+  }
+}
+
+/* Navegación */
+function ir(a,b){
+  document.getElementById(a).classList.remove("activa");
+  document.getElementById(b).classList.add("activa");
+}
+
+/* Errores aleatorios */
+const errores=[
+  "Revisa bien tu respuesta 😡",
+  "Creo que pulsaste mal 🤡",
+  "Haré como que no vi eso 🙈",
+  "Eso no le gusta a diosito 🥺",
+  "¿Me quieres ver la cara de ridícula? 😔"
+];
+
+function mal(){
+  alert(errores.splice(Math.floor(Math.random()*errores.length),1)[0] || "Concéntrate 😡");
+}
+
+/* Palomas */
+let palomas=3;
+function espantar(e){
+  e.style.display="none";
+  palomas--;
+  if(palomas===0){
+    ir('p6','p7');
+  }
+}
+
+/* Corazones */
+function crearCorazon(){
+  const c=document.createElement("div");
+  c.className="corazon";
+  c.innerHTML=["💖","💗","💕","❤️‍🔥"][Math.floor(Math.random()*4)];
+  c.style.left=Math.random()*100+"vw";
+  c.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),6000);
+}
+setInterval(crearCorazon,500);
+</script>
+
+</body>
+</html>
